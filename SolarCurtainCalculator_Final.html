@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Solar Curtain Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {background:#0f4f35;display:flex;justify-content:center;align-items:center;padding:20px;font-family:Arial;}
+    .app {background:#f8fff9;border-radius:18px;max-width:900px;width:100%;padding:28px;}
+    .top {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+    .logo {width:75px;height:75px;border-radius:12px;object-fit:contain;border:2px solid #1f9c4d;}
+    .card {background:#ffffffd8;border-radius:16px;padding:16px;margin-top:20px;}
+    input {width:100%;padding:7px;margin-bottom:10px;border-radius:8px;border:1px solid #9cc3a9;}
+    .btn {width:100%;padding:10px;border:none;border-radius:999px;background:#1f9c4d;color:white;font-weight:600;}
+    .result {background:#f8fff9;padding:8px;border-radius:10px;border:1px solid #d1ead8;margin-bottom:6px;display:flex;justify-content:space-between;}
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="top">
+    <img class="logo" src="YOUR_PROJECT_LOGO.png">
+    <img class="logo" src="SREE_LOGO.png">
+  </div>
+
+  <h2 style="color:#0e5226;">Solar-Activated Airflow Curtain</h2>
+  <p style="color:#315e43;">Home Energy Estimator · UAE (7 sun hours/day)</p>
+
+  <div class="card">
+    <label>📏 Window Width (m)</label><input id="w" type="number">
+    <label>📐 Window Height (m)</label><input id="h" type="number">
+    <label>🪟 Number of Windows</label><input id="win" type="number">
+    <label>❄️ Number of AC Units</label><input id="ac" type="number">
+    <p>☀️ Sun Hours: <b>7</b></p>
+    <button class="btn" onclick="calc()">Calculate</button>
+  </div>
+
+  <div class="card">
+    <div class="result"><span>⚡ Daily Energy</span><span id="daily">–</span></div>
+    <div class="result"><span>📆 Monthly Energy</span><span id="month">–</span></div>
+    <div class="result"><span>💰 Monthly Savings</span><span id="save">–</span></div>
+    <div class="result"><span>🌍 CO₂ Reduced</span><span id="co2">–</span></div>
+    <div class="result"><span>❄️ AC Offset</span><span id="off">–</span></div>
+  </div>
+
+</div>
+
+<script>
+function calc(){
+  let w=parseFloat(document.getElementById("w").value);
+  let h=parseFloat(document.getElementById("h").value);
+  let win=parseFloat(document.getElementById("win").value);
+  let ac=parseFloat(document.getElementById("ac").value);
+
+  let sun=7, watt=100, inv=0.9;
+
+  if(!w||!h||!win){ alert("Enter all values"); return; }
+
+  let area=w*h;
+  let panel=area*watt;
+  let total=panel*win;
+  let daily=total*sun*inv;
+  let month=(daily*30)/1000;
+  let save=month*0.38;
+  let co2=month*0.41;
+  let standby=ac*15*24;
+  let off=standby? (daily/standby)*100 : 0;
+
+  document.getElementById("daily").textContent=daily.toFixed(0)+" Wh";
+  document.getElementById("month").textContent=month.toFixed(1)+" kWh";
+  document.getElementById("save").textContent=save.toFixed(2)+" AED";
+  document.getElementById("co2").textContent=co2.toFixed(2)+" kg";
+  document.getElementById("off").textContent=off.toFixed(1)+" %";
+}
+</script>
+
+</body>
+</html>
